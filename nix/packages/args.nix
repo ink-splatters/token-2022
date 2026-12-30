@@ -98,14 +98,11 @@ in {
         CFLAGS = CFLAGS ++ optionals isDarwin ["-mcpu=apple-m1"];
       };
 
-      commonArgsNative = let
-        inherit (top.config) native;
-      in
-        mkCommonArgs {
-          NIX_ENFORCE_NO_NATIVE = 0;
-          flags = flags ++ ["target-cpu=${native}"];
-          CFLAGS = CFLAGS ++ ["-mcpu=${native}"];
-        };
+      commonArgsNative = mkCommonArgs {
+        NIX_ENFORCE_NO_NATIVE = 0;
+        flags = flags ++ ["target-cpu=native"];
+        CFLAGS = CFLAGS ++ ["-mcpu=native"];
+      };
     };
   };
 }
